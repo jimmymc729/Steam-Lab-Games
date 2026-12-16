@@ -1,0 +1,4 @@
+# Connect 4 now lives on its own site
+/connect-4        https://connect4game.com/  301
+/connect-4/*      https://connect4game.com/  301
+/connect-4.html   https://connect4game.com/  301

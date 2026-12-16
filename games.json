@@ -155,7 +155,7 @@
   {
     "slug": "connect-4",
     "title": "Connect 4 Showdown",
-    "path": "/connect-4/",
+    "path": "https://connect4game.com/",
     "status": "live",
     "tags": ["strategy", "2 player", "board game", "smartboard", "single-device"],
     "description": "Two-player smartboard classic with a sneaky AI opponent. Drop, stack, and line up four to win.",
