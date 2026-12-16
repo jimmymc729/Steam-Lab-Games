@@ -51,7 +51,7 @@
     { slug: "rube-goldberg-machine", title: "Rube Goldberg Machine Builder", path: "/rube-goldberg%20copy.html", status: "live", description: "Chain ramps, dominoes, and gadgets to create a machine.", tags: ["engineering", "physics"], theme: "engineering" },
     { slug: "biome-world-lab", title: "Biome World Lab", path: "/biome-world-lab.html", status: "live", description: "Explore Earth's biomes by adjusting temperature and rainfall.", tags: ["science", "geography"], theme: "science" },
     { slug: "moonjet-cavern", title: "Moonjet Cavern", path: "/games/moonjet-cavern/", status: "coming_soon", description: "Pilot an astronaut through rocky caverns.", tags: ["arcade", "physics"], theme: "sim" },
-    { slug: "connect-4", title: "Connect 4 Showdown", path: "/connect-4/", status: "live", description: "Two-player smartboard classic for side-by-side play — drop, stack, and line up four to win.", tags: ["strategy", "2 player"], theme: "logic" }
+    { slug: "connect-4", title: "Connect 4 Showdown", path: "https://connect4game.com/", status: "live", description: "Two-player smartboard classic for side-by-side play — drop, stack, and line up four to win.", tags: ["strategy", "2 player"], theme: "logic" }
   ];
 
   var qrInstance = null;
@@ -84,9 +84,19 @@
     return new URL(input, getUrlBase()).href;
   }
 
+  // Games that live on their own site (open them directly, no steamlab.games short link)
+  var EXTERNAL_GAME_ORIGINS = ["https://connect4game.com"];
+
+  function isExternalGameUrl(url) {
+    try { return EXTERNAL_GAME_ORIGINS.indexOf(new URL(url).origin) !== -1; } catch (e) { return false; }
+  }
+
   function assertSafeUrl(value) {
     var absolute = toAbsoluteCandidate(value);
     var parsed = new URL(absolute);
+    if (EXTERNAL_GAME_ORIGINS.indexOf(parsed.origin) !== -1) {
+      return absolute;
+    }
     if (window.location.protocol !== "file:" && parsed.origin !== window.location.origin) {
       throw new Error("Only same-origin game URLs are allowed.");
     }
@@ -343,7 +353,8 @@
       activeSlug = payload.slug || "";
 
       // Build short URL
-      activeShortUrl = buildShortUrl(activeSlug);
+      var external = isExternalGameUrl(activeUrl);
+      activeShortUrl = external ? "" : buildShortUrl(activeSlug);
       activeLaunchUrl = activeShortUrl || activeUrl;
 
       if (gameTitleEl) gameTitleEl.textContent = activeTitle;
@@ -355,13 +366,13 @@
       // Short link bar — show the short /<slug> URL for typing,
       // fall back to direct game URL if no slug available
       if (shortLinkEl) {
-        var displayUrl = getDisplayShortUrl(activeSlug);
+        var displayUrl = external ? "" : getDisplayShortUrl(activeSlug);
         if (displayUrl) {
           shortLinkEl.textContent = displayUrl;
         } else {
           try {
             var u = new URL(activeUrl);
-            shortLinkEl.textContent = u.host + u.pathname;
+            shortLinkEl.textContent = u.host + (u.pathname === "/" ? "" : u.pathname);
           } catch (e) {
             shortLinkEl.textContent = activeUrl;
           }
