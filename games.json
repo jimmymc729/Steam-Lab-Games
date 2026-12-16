@@ -162,6 +162,15 @@
     "theme": "logic"
   },
   {
+    "slug": "chess",
+    "title": "Chess Online",
+    "path": "https://playonlinechess.org/",
+    "status": "live",
+    "tags": ["strategy", "vs computer", "2 player", "board game", "single-device"],
+    "description": "Play chess free in your browser. Take on the computer, play a friend on one device, or send a challenge link. No sign-up, no download.",
+    "theme": "logic"
+  },
+  {
     "slug": "ant-colony",
     "title": "Ant Colony Lab",
     "path": "/games/ant-colony-lab/",
